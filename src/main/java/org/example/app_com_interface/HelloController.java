@@ -18,6 +18,18 @@ public class HelloController {
 
     @FXML
     protected void onButtonLoginClick(){
-        labelLogin.setText("Login realizado com sucesso!");
+        LoginDAO usuario = new LoginDAO();
+
+        String usuarioDigitado =  txtUsuario.getText();
+        String senhaDigitada =  txtSenha.getText();
+
+        boolean autenticado = usuario.autenticar(usuarioDigitado,senhaDigitada);
+
+        if (autenticado == true){
+            labelLogin.setText("Usuário e senha corretos!");
+        }
+        else {
+            labelLogin.setText("Usuário ou senha incorretos!");
+        }
     }
 }
